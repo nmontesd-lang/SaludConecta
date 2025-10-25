@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ "Actualizar Usuario" if accion=="Editar" else "Crear Usuario" }}{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>{{ "Actualizar Usuario" if accion=="Editar" else "Crear Usuario" }}</h2>
+    <form method="POST">
+        <label>Nombre de usuario:</label>
+        <input type="text" name="usuario" value="{{ usuario.usuario if usuario else '' }}" required>
+
+        <label>Correo:</label>
+        <input type="email" name="correo" value="{{ usuario.Correo if usuario else '' }}" required>
+
+        <label>Contraseña {% if accion=="Editar" %}(dejar vacío si no desea cambiarla){% endif %}:</label>
+        <input type="password" name="contrasenia">
+
+        <label>Rol:</label>
+        <select name="rol" required>
+            {% for rol in roles %}
+            <option value="{{ rol.Cod_Rol }}" {% if usuario_rol == rol.Cod_Rol %}selected{% endif %}>
+                {{ rol.Descripcion_Rol }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">{{ "Actualizar Usuario" if accion=="Editar" else "Crear Usuario" }}</button>
+    </form>
+</div>
+
+<style>
+.form-container { width:400px; margin:50px auto; text-align:left; font-family:sans-serif; }
+label { display:block; margin-top:10px; }
+input, select { width:100%; padding:5px; margin-top:5px; }
+button { margin-top:15px; padding:8px 15px; border:none; border-radius:5px; background:#4CAF50; color:white; cursor:pointer; }
+button:hover { background:#45a049; }
+</style>
+{% endblock %}

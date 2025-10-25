@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Panel de control{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Bienvenido {{ session.usuario }}</h2>
+    <p><strong>Rol:</strong> {{ session.roles[0] }}</p>
+    <div class="actions">
+        {% if "Ver Usuarios" in session.accesos %}
+        <a href="/usuarios"><button>Ver Usuarios</button></a>
+        {% endif %}
+        {% if "Crear Usuario" in session.accesos %}
+        <a href="/usuarios/crear"><button>Crear Usuario</button></a>
+        {% endif %}
+        {% if "Eliminar Usuario" in session.accesos %}
+        <a href="/usuarios"><button>Eliminar Usuario</button></a>
+        {% endif %}
+        {% if "Actualizar Usuario" in session.accesos %}
+        <a href="/usuarios"><button>Actualizar Usuario</button></a>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.dashboard { text-align:center; margin-top:50px; font-family:sans-serif; }
+.dashboard h2 { color:#333; }
+.dashboard .actions button { margin:10px; padding:10px 20px; border:none; border-radius:5px; background:#4CAF50; color:white; cursor:pointer; }
+.dashboard .actions button:hover { background:#45a049; }
+</style>
+{% endblock %}
